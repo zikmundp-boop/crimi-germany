@@ -75,4 +75,5 @@ load();setInterval(load,60000);
   box.appendChild(b);});
  const h=document.querySelector("h1"); if(h) h.after(box);
 })();
-</script></body></html>
+</script><style>.count-label{background:rgba(230,57,70,.92);color:#fff;border-radius:999px;padding:1px 7px;font:700 11px system-ui;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.5)}</style>
+<script>setInterval(()=>{try{if(typeof layer==='undefined'||!layer||typeof data==='undefined'||!data)return;layer.eachLayer(l=>{const c=codeFor(l.feature);if(!c)return;const n=data.states[c].count;if(l._cl){l._cl.setLatLng(l.getBounds().getCenter());l._cl.setIcon(L.divIcon({className:"",html:'<div class="count-label">'+n+'</div>',iconSize:[28,18],iconAnchor:[14,9]}));}else{l._cl=L.marker(l.getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:"",html:'<div class="count-label">'+n+'</div>',iconSize:[28,18],iconAnchor:[14,9]})}).addTo(map);}});}catch(e){}},1500);</script></body></html>
